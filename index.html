@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>InFurno Interiors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <header class="site-header">
+  <div class="header-inner">
+
+    <div class="logo">InFurno</div>
+
+    <!-- Mobile Toggle -->
+    <input type="checkbox" id="menu-toggle" />
+
+    <label for="menu-toggle" class="menu-icon">
+      &#9776;
+    </label>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#partners">Partners</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+
+  <!-- BANNER -->
+  <section id="home" class="banner reveal reveal-up">
+    <div class="banner-inner">
+      <h1>Welcome to InFurno</h1>
+      <p>Transforming spaces into living art with creativity and elegance.</p>
+      <a class="explore-btn" href="#services">Explore Now</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section reveal reveal-right">
+    <div class="about-grid">
+      <div class="about-media">
+        <img src="./images/livingroom-1032733_1280.jpg" alt="About image">
+      </div>
+      <div class="about-text">
+        <h2>About Us</h2>
+        <p>
+          Welcome to <strong>InFurno Interiors</strong>. We combine creativity and technical expertise
+          to create elegant, comfortable interiors that reflect your personality.
+        </p>
+        <p>
+          From space planning to custom furniture and lighting solutions, we transform homes into
+          living spaces you'll love.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section reveal reveal-left">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Interior Design</h3>
+        <p>Tailored design for living rooms, bedrooms, kitchens and more.</p>
+      </div>
+      <div class="service-card">
+        <h3>Furniture Customization</h3>
+        <p>Custom pieces to fit your layout and style.</p>
+      </div>
+      <div class="service-card">
+        <h3>Space Planning</h3>
+        <p>Optimized layouts for function and flow.</p>
+      </div>
+      <div class="service-card">
+        <h3>Lighting Solutions</h3>
+        <p>Layered lighting to elevate mood and usability.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (4 up x 4 down -> 8 cards) -->
+  <section id="gallery" class="section gallery-section">
+    <h2 class="reveal reveal-up">Our Gallery</h2>
+
+    <div class="gallery-grid">
+      <!-- Top row (fade-left on reveal) -->
+      <div class="gallery-card reveal reveal-left"><img src="./images/livingroom-1032733_1280.jpg" alt=""><p>Modern Living Room</p></div>
+      <div class="gallery-card reveal reveal-left"><img src="./images/bed-1839183_1280.jpg" alt=""><p>Cozy Bedroom</p></div>
+      <div class="gallery-card reveal reveal-left"><img src="./images/kitchen-2165756_1280.jpg" alt=""><p>Minimal Kitchen</p></div>
+      <div class="gallery-card reveal reveal-left"><img src="./images/kuressaare-213443_1280.jpg" alt=""><p>Outdoor Patio</p></div>
+
+      <!-- Bottom row (fade-right on reveal) -->
+      <div class="gallery-card reveal reveal-right"><img src="./images/workplace-5517744_1280.jpg" alt=""><p>Work Space</p></div>
+      <div class="gallery-card reveal reveal-right"><img src="./images/pexels-stephen-leonardi-587681991-34622755.jpg" alt=""><p>Modern Hallway</p></div>
+      <div class="gallery-card reveal reveal-right"><img src="./images/furniture-5058151_1280.jpg" alt=""><p>Dining Room</p></div>
+      <div class="gallery-card reveal reveal-right"><img src="./images/arty-lounge-2132346_1280.jpg" alt=""><p>Classic Lounge</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURED SLIDESHOW (auto continuous) -->
+  <section id="showcase" class="section showcase">
+    <h2 class="reveal reveal-left">Our Featured Designs</h2>
+
+    <!-- continuous track: duplicate slides in markup (already in your html) -->
+    <div class="featured-wrap" aria-hidden="false">
+      <div class="featured-track">
+        <div class="featured-slide"><img src="./images/pexels-dropshado-2251247.jpg" alt=""></div>
+        <div class="featured-slide"><img src="./images/pexels-dtanpt-1329711.jpg" alt=""></div>
+        <div class="featured-slide"><img src="./images/pexels-fotoaibe-1571463.jpg" alt=""></div>
+        <div class="featured-slide"><img src="./images/pexels-kamo11235-667838.jpg" alt=""></div>
+
+        <!-- duplicate set for seamless loop (keeps no blank) -->
+        <div class="featured-slide"><img src="./images/pexels-dropshado-2251247.jpg" alt=""></div>
+        <div class="featured-slide"><img src="./images/pexels-dtanpt-1329711.jpg" alt=""></div>
+        <div class="featured-slide"><img src="./images/pexels-fotoaibe-1571463.jpg" alt=""></div>
+        <div class="featured-slide"><img src="./images/pexels-kamo11235-667838.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS (continuous left-to-right scroll) -->
+  <section id="partners" class="section">
+    <h2 class="reveal reveal-up">Our Partners</h2>
+
+    <div class="partners-wrap">
+      <div class="partners-track">
+        <div class="partner-card"><img src="./images/furniture-logo-design-with-creative-concept-interior-logo-template-vector.jpg" alt=""><p>Luxury Home Furnishings</p></div>
+        <div class="partner-card"><img src="./images/pngtree-lightning-icon-electric-logo-png-image_6493944.png" alt=""><p>Elite Lighting Solutions</p></div>
+        <div class="partner-card"><img src="./images/luxury-furniture-interior-decoration-logo-template-design-700-222084055.jpg" alt=""><p>Modern Furniture Innovators</p></div>
+        <div class="partner-card"><img src="./images/istockphoto-1333675104-612x612.jpg" alt=""><p>Architectural Design Experts</p></div>
+        <div class="partner-card"><img src="./images/istockphoto-1218148871-612x612.jpg" alt=""><p>Smart Home Automation</p></div>
+        <div class="partner-card"><img src="./images/3908573.png" alt=""><p>Eco-Friendly Materials</p></div>
+
+        <!-- duplicates for smooth loop -->
+        <div class="partner-card"><img src="./images/retro-line-art-home-furniture-logo-design-template_287948-original.jpg" alt=""><p>Luxury Home Furnishings</p></div>
+        <div class="partner-card"><img src="./images/electric.jpg" alt=""><p>Elite Lighting Solutions</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section">
+    <h2 class="reveal reveal-up">Testimonials</h2>
+    <div class="testimonial-row">
+      <div class="testimonial-card reveal reveal-bottom">"Amazing work!" – Sarah</div>
+      <div class="testimonial-card reveal reveal-bottom">"Premium designs!" – Kumar</div>
+      <div class="testimonial-card reveal reveal-bottom">"Loved the finish!" – Ananya</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section reveal reveal-up contact-section">
+    <h2>Contact Us</h2>
+    <form class="contact-form" action="#" method="post" novalidate>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 InFurno Interiors | Designed by HemaChandrika</p>
+  </footer>
+
+  <!-- small JS for reveal-on-scroll + menu accessibility -->
+  <script src="index.js"></script>
+</body>
+</html>
+
