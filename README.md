@@ -1,4 +1,5 @@
 #InFurno-Where Design Meets Comfort
+
 🚀 Overview
 
 InFurno is a modern, fully responsive interior design website built using HTML, CSS, and Vanilla JavaScript. The website features smooth scroll animations, a banner with continuous zoom effects, a responsive navigation bar with hamburger menu, gallery layouts, animated featured slider, partners slider, and elegant theme styling.
