@@ -1,105 +1,124 @@
-/* ===================================
-   GLOBAL STYLES
-=================================== */
+/* =====================================================
+   GLOBAL RESET + BASE SETTINGS
+===================================================== */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family:'Times New Roman', Times, serif
+  font-family: 'Times New Roman', serif;
+}
+
+:root {
+  --bg: #0d0d0d;
+  --panel: #111;
+  --muted: #eaeaea;
+  --gold: #d4af37;
+  --accent: #b8962f;
 }
 
 body {
-  background: #0d0d0d;
-  color: #fff;
+  background: var(--bg);
+  color: var(--muted);
   line-height: 1.7;
-  font-size: 20px;
+  font-size: 18px;
 }
 
-/* Titles */
+
+
+/* =====================================================
+   TEXT / SECTION BASE
+===================================================== */
+.section {
+  padding: 80px 7%;
+}
+
 h2 {
   text-align: center;
-  font-size: 2.6rem;
+  font-size: 2.5rem;
   margin-bottom: 25px;
-  color: #d4af37;
-  letter-spacing: 1px;
+  color: var(--gold);
 }
 
-.section {
-  padding: 85px 8%;
-}
 
-/* ===================================
+
+/* =====================================================
    HEADER + NAVBAR
-=================================== */
+===================================================== */
 .site-header {
   width: 100%;
-  background: #111;
-  padding: 15px 8%;
+  background: var(--panel);
+  padding: 12px 6%;
   position: fixed;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
 }
 
 .header-inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
 }
 
 .logo {
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: #d4af37;
-  margin-right: auto;     
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--gold);
+  letter-spacing: 1px;
 }
 
-/* NAVBAR RIGHT */
+.main-nav {
+  margin-left: auto;
+}
+
 .main-nav ul {
   display: flex;
-  gap: 32px;
+  gap: 30px;
   list-style: none;
 }
 
 .main-nav ul li a {
-  color: rgb(253, 249, 249);
-  font-size: 20px;
-  font-weight: 500;
-  text-decoration: none;
-  padding: 5px;
-  transition: 0.35s ease;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .main-nav ul li a:hover {
-  color: #d4af37;
-  letter-spacing: 1px;
+  color: #000;
+  background: var(--gold);
+  padding: 5px 10px;
+  border-radius: 6px;
 }
 
-/* HAMBURGER */
+/* Hamburger button */
 .menu-icon {
-  font-size: 35px;
-  cursor: pointer;
   display: none;
-  color: #d4af37;
   position: absolute;
   right: 25px;
-  top: 15px;
+  top: 14px;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 33px;
 }
 
-#menu-toggle { display: none; }
+#menu-toggle {
+  display: none;
+}
 
-/* MOBILE NAV */
+/* Mobile Navigation */
 @media (max-width: 850px) {
-  .menu-icon { display: block; }
+
+  .menu-icon {
+    display: block;
+  }
 
   .main-nav {
-    position: absolute;
     width: 100%;
-    background: #eeecec;
-    top: 100%;
+    position: absolute;
+    background: #000;
     left: 0;
-    padding: 25px 0;
+    top: 100%;
     display: none;
+    padding: 25px 0;
   }
 
   #menu-toggle:checked ~ .main-nav {
@@ -111,97 +130,94 @@ h2 {
     text-align: center;
     gap: 22px;
   }
-
-  .main-nav ul li a {
-    font-size: 1.4rem;
-  }
 }
 
 
-/* ===================================
-   BANNER
-=================================== */
+
+/* =====================================================
+   HERO / BANNER
+===================================================== */
 .banner {
   height: 100vh;
-  background: url("./images/home-1622401_1280.jpg") center/cover no-repeat;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  background: url("./images/home-1622401_1280.jpg") center/cover no-repeat fixed;
+  position: relative;
+  animation: zoom 20s infinite alternate ease-in-out;
+  overflow: hidden;
+}
+
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.banner-inner {
   text-align: center;
-  animation: bannerZoom 20s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 5;
+  width: 90%;
+  max-width: 900px;
 }
 
 .banner-inner h1 {
-  font-size: 70px;
-  color: rgb(250, 248, 248);
-  font-weight: 800;
+  font-size: 4rem;
+  font-weight: bold;
 }
 
 .banner-inner p {
-  font-size: 40px;
-  margin: 15px 0;
+  font-size: 1.3rem;
+  margin: 14px 0 25px;
 }
 
 .explore-btn {
-  padding: 12px 30px;
-  background: #d4af37;
-  color: black;
-  border-radius: 6px;
-  font-weight: 600;
   display: inline-block;
-  text-decoration: none;
-  transition: 0.3s ease;
-  font-size: 20px;
+  background: var(--gold);
+  padding: 12px 28px;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: 0.3s;
 }
 
 .explore-btn:hover {
-  background: #b8962f;
-  transform: translateY(-3px);
-
+  background: var(--accent);
+  transform: translateY(-4px);
 }
 
-@keyframes bannerZoom {
-  0% {
-    background-size: 100%;
-  }
-  100% {
-    background-size: 110%;
-  }
+@keyframes zoom {
+  0% { background-size: 100%; }
+  100% { background-size: 115%; }
 }
 
-/* ===================================
+
+
+/* =====================================================
    ABOUT
-=================================== */
+===================================================== */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 45px;
+  gap: 40px;
 }
 
 .about-grid img {
   width: 100%;
   border-radius: 12px;
-  transition: 0.3s ease;
+  transition: 0.35s;
 }
 
 .about-grid img:hover {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
-.about-grid p {
-  font-size: 1.15rem;
-  line-height: 1.8;
-}
 
-@media (max-width: 850px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
-/* ===================================
+/* =====================================================
    SERVICES
-=================================== */
+===================================================== */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -209,134 +225,137 @@ h2 {
 }
 
 .service-card {
-  background: #1a1a1a;
+  background: var(--panel);
   padding: 28px;
   border-radius: 12px;
   border: 1px solid #333;
+  transition: 0.35s;
   text-align: center;
-  transition: 0.35s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  border-color: #d4af37;
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+  border-color: var(--gold);
+  transform: translateY(-8px);
 }
 
-.service-card h3 {
-  font-size: 1.3rem;
-  margin-bottom: 12px;
-}
 
-.service-card p {
-  font-size: 1.05rem;
-  opacity: 0.9;
-}
+/* =====================================================
+   GALLERY (With directional reveal + hover zoom)
+===================================================== */
 
-@media (max-width: 850px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* ===================================
-   GALLERY
-=================================== */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
+  margin-top: 25px;
 }
 
+/* Base gallery card */
 .gallery-card {
-  background: #111;
   border-radius: 12px;
-  border: 1px solid #333;
   overflow: hidden;
-  transition: 0.3s ease;
+  background: #111;
+  transition: 0.35s;
+  opacity: 0;
 }
 
+/* Hover effect */
 .gallery-card:hover {
-  transform: scale(1.04);
-  border-color: #d4af37;
+  transform: scale(1.07);
+  box-shadow: 0 0 15px rgba(212,175,55,0.3);
 }
 
+/* Image styling */
 .gallery-card img {
   width: 100%;
   height: 220px;
   object-fit: cover;
 }
 
-.gallery-card p {
-  padding: 12px 0;
-  text-align: center;
-  background: #0f0f0f;
-  font-size: 1.1rem;
+
+
+/* ---------- SCROLL REVEAL DIRECTION LOGIC ----------- */
+
+/* Top row = reveal from LEFT */
+.gallery-card:nth-child(1),
+.gallery-card:nth-child(2),
+.gallery-card:nth-child(3),
+.gallery-card:nth-child(4) {
+  transform: translateX(-60px);
 }
 
-@media (max-width: 850px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .gallery-card img {
-    height: 180px;
-  }
+/* Bottom row = reveal from RIGHT */
+.gallery-card:nth-child(5),
+.gallery-card:nth-child(6),
+.gallery-card:nth-child(7),
+.gallery-card:nth-child(8) {
+  transform: translateX(60px);
 }
 
-/* ===================================
+/* When revealed */
+.gallery-card.show {
+  opacity: 1;
+  transform: translateX(0);
+  transition: 0.9s ease-out;
+}
+
+
+
+/* =====================================================
    FEATURED SLIDER
-=================================== */
+===================================================== */
 .featured-wrap {
   overflow: hidden;
-  padding: 20px 0;
+  margin-top: 40px;
 }
 
 .featured-track {
   display: flex;
   gap: 25px;
-  animation: slideFeatured 26s linear infinite;
+  animation: featuredSlide 26s linear infinite;
 }
 
-.featured-slide img {
+.featured-track img {
   width: 420px;
-  height: 270px;
-  object-fit: cover;
+  height: 260px;
   border-radius: 12px;
+  object-fit: cover;
 }
 
-@keyframes slideFeatured {
+@keyframes featuredSlide {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
 
-/* ===================================
-   PARTNERS
-=================================== */
+
+
+/* =====================================================
+   PARTNERS SLIDER (smooth infinite)
+===================================================== */
 .partners-wrap {
   overflow: hidden;
-  margin-top: 25px;
+  margin-top: 30px;
 }
 
 .partners-track {
   display: flex;
-  gap: 35px;
-  animation: slidePartners 30s linear infinite;
+  gap: 30px;
+  animation: movePartners 30s linear infinite;
 }
 
 .partner-card {
-  width: 200px;
+  width: 190px;
+  padding: 15px;
+  text-align: center;
   background: #111;
   border: 1px solid #333;
-  padding: 15px;
-  border-radius: 10px;
-  text-align: center;
-  transition: 0.35s ease;
+  border-radius: 12px;
+  transition: .3s;
 }
 
 .partner-card:hover {
   transform: translateY(-8px);
-  border-color: #d4af37;
+  border-color: var(--gold);
 }
 
 .partner-card img {
@@ -345,57 +364,35 @@ h2 {
   object-fit: contain;
 }
 
-.partner-card p {
-  padding-top: 10px;
-  font-size: 1.05rem;
-}
-
-@keyframes slidePartners {
+@keyframes movePartners {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
 
-/* ===================================
+
+
+/* =====================================================
    TESTIMONIALS
-=================================== */
+===================================================== */
 .testimonial-row {
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 20px;
 }
 
 .testimonial-card {
   background: #1a1a1a;
-  border: 1px solid #333;
   padding: 25px;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px solid #333;
   width: 30%;
-  text-align: center;
-  transition: 0.35s ease;
 }
 
-.testimonial-card:hover {
-  transform: translateY(-10px) scale(1.03);
-  border-color: #d4af37;
-}
 
-.testimonial-card p {
-  font-size: 1.1rem;
-  line-height: 1.6;
-}
 
-@media (max-width: 850px) {
-  .testimonial-row {
-    flex-direction: column;
-  }
-  .testimonial-card {
-    width: 100%;
-  }
-}
-
-/* ===================================
+/* =====================================================
    CONTACT FORM
-=================================== */
+===================================================== */
 .contact-form {
   max-width: 600px;
   margin: auto;
@@ -411,49 +408,79 @@ h2 {
   padding: 12px;
   color: white;
   border-radius: 8px;
-  font-size: 1.1rem;
 }
 
 .contact-form button {
-  background: #d4af37;
+  background: var(--gold);
   color: black;
   padding: 12px;
-  border-radius: 8px;
-  font-weight: 700;
-  border: none;
-  transition: 0.3s ease;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: 0.3s;
 }
 
-.contact-form button:hover {
-  background: #b8962f;
-  transform: scale(1.05);
-}
 
-/* ===================================
+
+/* =====================================================
    FOOTER
-=================================== */
+===================================================== */
 footer {
   background: #111;
   text-align: center;
-  padding: 20px;
-  color: #d4af37;
-  margin-top: 30px;
+  padding: 15px;
+  color: var(--gold);
 }
 
-/* ===================================
-   REVEAL ANIMATIONS
-=================================== */
+
+
+/* =====================================================
+   SCROLL REVEAL EFFECT
+===================================================== */
 .reveal {
   opacity: 0;
-  transition: 0.9s ease-out;
+  transform: translateY(40px);
+  transition: 0.8s ease-out;
 }
-
-.reveal-up { transform: translateY(60px); }
-.reveal-left { transform: translateX(-60px); }
-.reveal-right { transform: translateX(60px); }
-.reveal-bottom { transform: translateY(-60px); }
 
 .reveal.show {
   opacity: 1;
-  transform: translate(0, 0);
+  transform: translateY(0);
+}
+
+
+
+/* =====================================================
+   RESPONSIVE FIXES
+===================================================== */
+@media(max-width: 850px) {
+
+  .about-grid,
+  .services-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonial-row {
+    flex-direction: column;
+  }
+
+  .testimonial-card {
+    width: 100%;
+  }
+
+  .banner-inner h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media(max-width: 550px) {
+  
+  .services-grid,
+  .gallery-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .banner-inner p {
+    font-size: 1rem;
+  }
 }
